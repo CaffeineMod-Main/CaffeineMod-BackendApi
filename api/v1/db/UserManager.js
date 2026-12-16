@@ -6119,6 +6119,20 @@ class UserManager {
         return !!(await this.users.findOne({ username })).onWatchlist;
     }
 
+    /**
+     * Toggle if a user has a verified email or not
+     * @param {string} username username of the user
+     * @param {boolean} enabled if to enable it or not
+     * @returns {Promise<>}
+     */
+    async toggleVerifiedEmail(username, enabled) {
+        username = String(username);
+        await this.users.updateOne(
+            { username },
+            { $set: { emailVerified: enabled } },
+        );
+    }
+
     async backupAssetCheck(asset_name) {
         // we will use minio here
         const item = await this.readObjectFromBucket(
